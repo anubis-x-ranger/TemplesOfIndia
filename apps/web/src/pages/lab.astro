@@ -1,0 +1,76 @@
+---
+import Base from '../layouts/Base.astro';
+import { temples } from '../lib/temples.ts';
+
+const sites = temples().map((t) => ({
+  id: t.id,
+  name: t.names.en,
+  short: t.names.en.split(',')[0],
+  lat: t.location.lat,
+  lon: t.location.lon,
+  offset: t.location.utc_offset_minutes ?? 330,
+}));
+const initial = sites.find((s) => s.id === 'konark-sun-temple') ?? sites[0];
+---
+<Base title="Lighting lab" current="/lab/" bare description="See how real sunlight, moonlight and sky light fall at an Indian temple's location on any date and time.">
+  <div class="lab">
+    <div class="lab-bar">
+      <label>Light at <select id="site">{sites.map((s) => <option value={s.id} selected={s.id === initial.id}>{s.name}</option>)}</select></label>
+      <span class="lab-note">The model is a procedurally generated stand-in, <strong>not a real building</strong>. Sun, moon and sky are real for the chosen place and time.</span>
+    </div>
+    <temple-viewer
+      id="viewer"
+      src="/assets/test-temple/manifest.json"
+      lat={initial.lat}
+      lon={initial.lon}
+      utc-offset={initial.offset}
+      site-name={initial.short}
+      controls
+      url-state
+    ></temple-viewer>
+    <noscript><p class="wrap">The 3D viewer needs JavaScript.</p></noscript>
+  </div>
+  <script is:inline type="application/json" id="sites" set:html={JSON.stringify(sites)}></script>
+  <script>
+    import { defineTempleViewer } from '@temples/viewer';
+
+    interface SiteOption { id: string; name: string; short: string; lat: number; lon: number; offset: number }
+    const sites = JSON.parse(document.getElementById('sites')!.textContent!) as SiteOption[];
+    const viewer = document.getElementById('viewer')!;
+    const select = document.getElementById('site') as HTMLSelectElement;
+
+    function hashParams(): URLSearchParams {
+      return new URLSearchParams(location.hash.replace(/^#/, ''));
+    }
+
+    function apply(site: SiteOption): void {
+      viewer.setAttribute('lat', String(site.lat));
+      viewer.setAttribute('lon', String(site.lon));
+      viewer.setAttribute('utc-offset', String(site.offset));
+      viewer.setAttribute('site-name', site.short);
+      select.value = site.id;
+    }
+
+    // Pick the site from the URL before the viewer starts, so it computes the right sky first time.
+    const fromUrl = sites.find((s) => s.id === hashParams().get('site'));
+    if (fromUrl) apply(fromUrl);
+
+    select.addEventListener('change', () => {
+      const site = sites.find((s) => s.id === select.value);
+      if (!site) return;
+      apply(site);
+      const params = hashParams();
+      params.set('site', site.id);
+      history.replaceState(null, '', `#${params.toString()}`);
+    });
+
+    defineTempleViewer();
+  </script>
+  <style>
+    .lab { display: flex; flex-direction: column; height: calc(100dvh - 57px); min-height: 480px; }
+    .lab-bar { display: flex; align-items: center; gap: 8px 18px; flex-wrap: wrap; padding: 8px 16px; background: #15130f; color: #e9e1d3; font-size: 0.9rem; }
+    .lab-bar select { font: inherit; margin-left: 6px; padding: 4px 8px; border-radius: 8px; background: #2a251e; color: inherit; border: 1px solid #4a4236; }
+    .lab-note { opacity: 0.8; }
+    temple-viewer { flex: 1; }
+  </style>
+</Base>

@@ -1,0 +1,79 @@
+---
+import type { Temple } from '@temples/schema';
+import Base from '../../layouts/Base.astro';
+import {
+  LANGUAGE_NAMES, PROTECTION_LABELS, REPO_URL, STYLE_LABELS, capitalise, hasPublishedModel, localNames, temples,
+} from '../../lib/temples.ts';
+
+export function getStaticPaths() {
+  return temples().map((temple) => ({ params: { id: temple.id }, props: { temple } }));
+}
+
+const { temple: t } = Astro.props as { temple: Temple };
+const { lat, lon } = t.location;
+const osm = `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=17/${lat}/${lon}`;
+const description = `${t.names.en}, ${t.location.state}: ${t.built.label}${t.built.dynasty ? `, ${t.built.dynasty}` : ''}. Location, dates, style and 3D model status.`;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'LandmarksOrHistoricalBuildings',
+  name: t.names.en,
+  alternateName: localNames(t).map(([, n]) => n),
+  geo: { '@type': 'GeoCoordinates', latitude: lat, longitude: lon },
+  address: { '@type': 'PostalAddress', addressRegion: t.location.state, addressCountry: 'IN' },
+  ...(t.wikidata ? { sameAs: `https://www.wikidata.org/wiki/${t.wikidata}` } : {}),
+};
+---
+<Base title={t.names.en} description={description}>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(jsonLd)} />
+  <div class="wrap">
+    <p class="meta"><a href="/">Temples</a> / {t.location.state}</p>
+    <h1>{t.names.en}</h1>
+    <p class="local-names">
+      {localNames(t).map(([lang, name]) => <span lang={lang} title={LANGUAGE_NAMES[lang] ?? lang}>{name}</span>)}
+    </p>
+
+    {t.review.status === 'draft' && (
+      <p class="banner"><strong>Draft record.</strong> These facts have not yet been checked against the cited sources. {t.review.notes}</p>
+    )}
+
+    <h2>3D model</h2>
+    {hasPublishedModel(t) ? (
+      <p>A 3D model is available.</p>
+    ) : (
+      <>
+        <p>This temple has not been modelled yet. You can already see how the light falls at its exact location, on a stand-in model, in the lighting lab.</p>
+        <div class="actions">
+          <a class="button" href={`/lab/#site=${t.id}`}>See the light at {t.names.en.split(',')[0]}</a>
+        </div>
+      </>
+    )}
+
+    <h2>Facts</h2>
+    <dl class="facts">
+      <dt>Built</dt><dd>{t.built.label}</dd>
+      {t.built.dynasty && (<><dt>Dynasty</dt><dd>{t.built.dynasty}</dd></>)}
+      {t.built.patron && (<><dt>Patron</dt><dd>{t.built.patron}</dd></>)}
+      {t.style && (<><dt>Style</dt><dd>{STYLE_LABELS[t.style]}</dd></>)}
+      <dt>Religion</dt><dd>{capitalise(t.religion)}{t.deity ? `, dedicated to ${t.deity}` : ''}</dd>
+      {t.facing && (<><dt>Faces</dt><dd>{capitalise(t.facing)}</dd></>)}
+      {t.materials && t.materials.length > 0 && (<><dt>Materials</dt><dd>{t.materials.map(capitalise).join(', ')}</dd></>)}
+      {t.protection && t.protection.length > 0 && (<><dt>Protection</dt><dd>{t.protection.map((p) => PROTECTION_LABELS[p] ?? p).join('; ')}</dd></>)}
+      {t.living_temple !== undefined && (<><dt>In worship</dt><dd>{t.living_temple ? 'Yes, a living temple' : 'No'}</dd></>)}
+      {t.capture_restrictions && t.capture_restrictions.length > 0 && (<><dt>Capture limits</dt><dd>{t.capture_restrictions.map((r) => capitalise(r.replaceAll('-', ' '))).join('; ')}</dd></>)}
+      <dt>Location</dt><dd>{t.location.place ? `${t.location.place}, ` : ''}{t.location.state} · <a href={osm}>{lat.toFixed(4)}° N, {lon.toFixed(4)}° E</a></dd>
+      {t.wikidata && (<><dt>Wikidata</dt><dd><a href={`https://www.wikidata.org/wiki/${t.wikidata}`}>{t.wikidata}</a></dd></>)}
+    </dl>
+
+    {t.sources && t.sources.length > 0 && (
+      <>
+        <h2>Sources</h2>
+        <ul>
+          {t.sources.map((s) => (
+            <li>{s.url ? <a href={s.url}>{s.title}</a> : s.title}{s.supports ? ` (${s.supports.join(', ')})` : ''}</li>
+          ))}
+        </ul>
+      </>
+    )}
+    <p class="meta">Spotted a mistake? <a href={`${REPO_URL}/blob/main/data/temples/${t.id}/temple.yaml`}>Edit this record on GitHub</a>.</p>
+  </div>
+</Base>

@@ -1,0 +1,13 @@
+# Cloudflare Pages headers. Hashed build output and assets never change, so cache them for a year.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+/assets/*/*.glb
+  Cache-Control: public, max-age=31536000, immutable
+# CSP: three.js's meshopt decoder is WebAssembly ('wasm-unsafe-eval'); the viewer's shadow DOM
+# and Astro's page styles are inline <style> ('unsafe-inline' for styles only); glTF textures
+# arrive as blob: URLs; models come from the R2 assets domain.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://temples-assets.satyajitsahu.in; connect-src 'self' https://temples-assets.satyajitsahu.in; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()

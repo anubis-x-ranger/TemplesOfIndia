@@ -154,11 +154,11 @@ This is a pnpm workspace in TypeScript. No binary assets are committed: everythi
 |---|---|
 | Sun and moon position | Astronomy Engine, using the temple's latitude and longitude and the chosen date and time (IST converted to UTC). |
 | Sunlight | `DirectionalLight` in lux; colour and intensity derived from altitude and air mass (warm and dim near the horizon). |
-| Sky and ambient light | A sky shader, rendered into an environment map (PMREM) that is regenerated only when the time changes enough to matter. |
+| Sky and ambient light | A physically based atmosphere (Rayleigh, Mie and ozone, evaluated at the sRGB primaries' dominant wavelengths so twilight turns blue), computed on the CPU into a small sky radiance map only when the time changes. The sky dome samples the map, and its irradiance lights the scene. *(Built in Phase 0; a PMREM environment map for reflections can come later.)* |
 | Moonlight | `DirectionalLight` at about 0.1–0.3 lux for a full moon, using a real **lunar phase curve**: a half moon gives about 10% of full-moon light, not 50%. |
 | Stars | A bright-star catalogue placed using local sidereal time, so the constellations over the temple are correct for that night. |
 | Exposure | A physical camera exposure (EV100) with smooth **eye adaptation** between day and night, using the Frostbite/Filament formula with pre-exposure so bright values do not overflow half-float buffers. |
-| Tone mapping | AgX, or Khronos PBR Neutral for accurate colour. |
+| Tone mapping | Khronos PBR Neutral for accurate stone colour, with its toe applied to luminance at half strength. The standard toe more than doubles saturation in moonlight. Exposure is calibrated so a grey card in daylight renders at 18%, as a camera would. *(Built in Phase 0.)* |
 | Night vision ("Eye" mode) | Simulates the Purkinje effect: below a luminance threshold, colours desaturate and shift blue, and fine detail softens, as in real human night vision. "Camera" mode skips this and looks like a long-exposure photo, with warm moonlight and a starry sky. |
 | Shadows | Cascaded shadow maps for the sun and moon; ambient occlusion baked from the full-resolution scan into textures (cheap and very effective); GTAO only on high-end devices. |
 | Lamps (later phase) | Point lights at about 1800 K with gentle flicker; only one or two cast shadows, for performance. |
@@ -435,7 +435,7 @@ Each has a recommended default. Change any of them.
 1. **Geography:** modern India first, with the data model ready to extend to the wider subcontinent later. *(Recommended)*
 2. **What counts as a temple:** Hindu, Jain and Buddhist shrines, including rock-cut cave temples. Stupas, mosques and forts are out of scope for now. *(Recommended)*
 3. **Cutoff:** main surviving fabric begun on or before 1600 CE; later rebuilds listed but flagged. *(Recommended)*
-4. **Licences:** models **CC BY 4.0** (CC BY-SA where derived from SA sources); metadata **CC0** (needed to sync with Wikidata); code **MIT**. *(Recommended)*
+4. **Licences:** models **CC BY 4.0** (CC BY-SA where derived from SA sources) and metadata **CC0** (needed to sync with Wikidata) *(Recommended)*; code **Apache-2.0** *(decided: like MIT, plus an explicit patent licence from contributors)*.
 5. **Ruins:** shown as they are today, with reconstructions as a separate, clearly labelled layer. *(Recommended)*
 6. **Domain:** *decided*. The site is a subdomain of the portfolio, `temples.satyajitsahu.in`, with assets on `temples-assets.satyajitsahu.in`. The public **name** is still open.
 
@@ -443,12 +443,14 @@ Each has a recommended default. Change any of them.
 
 ## 14. Immediate next steps (Phase 0)
 
-- [ ] Confirm the decisions in §13
-- [ ] Scaffold the monorepo (`apps/web`, `packages/viewer`, `packages/sky`, `packages/schema`)
-- [ ] Write the temple JSON Schema and 3 sample records (Konark, Brihadisvara, Kandariya Mahadeva)
-- [ ] Build the lighting spike: viewer, Astronomy Engine sun and moon, EV exposure, date and time slider, Eye and Camera night modes
-- [ ] Source one open-licensed temple model for testing
-- [ ] Create the R2 bucket on `temples-assets.satyajitsahu.in` (can be done now; see [`hosting.md`](hosting.md))
-- [ ] Connect the Pages project and `temples.satyajitsahu.in` once the site scaffold exists
+- [ ] Confirm the decisions in §13 (Phase 0 was built on the recommended defaults)
+- [x] Scaffold the monorepo (`apps/web`, `packages/viewer`, `packages/sky`, `packages/schema`, `pipeline`)
+- [x] Write the temple JSON Schema and 3 sample records (Konark, Brihadisvara, Kandariya Mahadeva). The records are drafts: their facts still need checking against sources.
+- [x] Build the lighting spike: viewer, Astronomy Engine sun and moon, EV exposure, date and time slider, Eye and Camera night modes
+- [x] CI: record validation, type checks, unit tests, build and performance budgets
+- [ ] Source one open-licensed temple model for testing (until then, a procedurally generated stand-in, clearly labelled as not a real building)
+- [ ] Create the R2 bucket on `temples-assets.satyajitsahu.in` (see [`hosting.md`](hosting.md))
+- [ ] Connect the Pages project and `temples.satyajitsahu.in` (the site is ready; see [`hosting.md`](hosting.md) §2)
 - [ ] Choose and acquire the 3 reference phones
-- [ ] Draft the Wikidata query for the candidate catalogue
+- [ ] Phase 0 exit: open the lab on a mid-range Android phone and confirm ≥ 30 fps
+- [x] Draft the Wikidata query for the candidate catalogue (see [`data/candidates`](../data/candidates/README.md))

@@ -1,0 +1,21 @@
+{
+  "name": "@temples/viewer",
+  "version": "0.1.0",
+  "private": true,
+  "description": "<temple-viewer> web component: a three.js temple viewer lit by the real sun, moon and sky.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@temples/sky": "workspace:*",
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.187.0"
+  }
+}

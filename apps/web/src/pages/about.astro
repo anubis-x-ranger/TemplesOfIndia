@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import { REPO_URL } from '../lib/temples.ts';
+---
+<Base title="About" current="/about/" description="Why and how Temples of India is being built: open data, open licences, and a viewer that works on ordinary phones.">
+  <div class="wrap">
+    <h1>About the project</h1>
+    <p class="lede">
+      Temples of India aims to be an open, free 3D archive of every Indian temple built before the 17th century,
+      that anyone can explore on an ordinary phone, and download for Blender or any other 3D tool.
+    </p>
+    <h2>Principles</h2>
+    <ul>
+      <li><strong>Built for the public.</strong> Free, no login, no app to install, fast on entry-level phones and mobile data.</li>
+      <li><strong>Open.</strong> glTF and 3D Tiles; code under Apache-2.0, temple data CC0 (so it can flow back to Wikidata), models CC BY 4.0.</li>
+      <li><strong>Honest.</strong> Every model will say how it was made and how accurate it is; reconstructions are always labelled as such.</li>
+      <li><strong>Respectful.</strong> Nothing is captured where photography is not allowed, and temple authorities can opt out.</li>
+    </ul>
+    <h2>The light</h2>
+    <p>
+      Sun and moon positions come from Astronomy Engine. A small physical model of the atmosphere turns them into sky colour,
+      sunlight and skylight in real units: about 100,000 lux at a clear noon, about 0.2 lux under a full moon. A camera-style
+      exposure adapts to either. At night you can choose <em>Eye</em> (what a person there would see: dark and colourless) or
+      <em>Camera</em> (a long-exposure photograph).
+    </p>
+    <h2>Status</h2>
+    <p>
+      This is Phase 0: foundations. The catalogue has a few draft records and no real models yet. Read the
+      <a href={`${REPO_URL}/blob/main/docs/PLAN.md`}>project plan</a> for the roadmap, or
+      <a href={REPO_URL}>contribute on GitHub</a>.
+    </p>
+  </div>
+</Base>
