@@ -66,7 +66,7 @@ You asked for the best option for public use rather than a particular tool. Here
 | Website | **Astro** (static output), with the viewer as a `<temple-viewer>` **web component** | Temple pages are plain HTML (instant, searchable, shareable). The 3D code loads only when someone opens the viewer. A web component can also be embedded by museums, schools and other sites. |
 | Map | **MapLibre GL JS** + OpenStreetMap data as a self-hosted **Protomaps PMTiles** file | Free, no API key or per-view billing. |
 | Search | **Pagefind** | Static search with no server. |
-| Hosting and CDN | **Cloudflare** static hosting + **R2** object storage | R2 charges **no egress fees**, which matters most for big 3D files. Cloudflare has many points of presence across India. |
+| Hosting and CDN | **Cloudflare Pages** at `temples.satyajitsahu.in` + **R2** object storage at `temples-assets.satyajitsahu.in` (setup in [`hosting.md`](hosting.md)) | R2 charges **no egress fees**, which matters most for big 3D files. Cloudflare has many points of presence across India, and the portfolio domain's DNS is already there. |
 | Catalogue data | YAML files in git + JSON Schema, keyed by **Wikidata QIDs** | Every change can be reviewed in a pull request; no database to run. Metadata is CC0 so improvements can flow back to Wikidata. |
 | Asset pipeline | glTF-Transform, meshoptimizer (`gltfpack`), KTX-Software, Khronos glTF-Validator, headless Blender, Obj2Tiles, all run in **GitHub Actions** | Open source, scriptable, reproducible. |
 | Reconstruction | RealityScan (formerly RealityCapture) or Agisoft Metashape; open-source route: COLMAP + OpenMVS or Meshroom | Contributors use what they have; the pipeline only accepts the output. |
@@ -104,6 +104,13 @@ flowchart LR
 ```
 
 There is no application server. The site is static, and the only server-side code is a small Cloudflare Worker that hands out signed upload URLs to contributors.
+
+**Addresses**, all subdomains of the portfolio domain `satyajitsahu.in`:
+- `temples.satyajitsahu.in`: the website (Cloudflare Pages).
+- `temples-assets.satyajitsahu.in`: 3D models, textures, posters and downloads (R2).
+- `<branch>.<project>.pages.dev`: an automatic preview for every branch and pull request.
+
+Step-by-step setup is in [`hosting.md`](hosting.md).
 
 ### 4.1 Proposed repository layout
 
@@ -417,6 +424,7 @@ The real costs are people's time and capture: travel and equipment (camera, dron
 | Conjectural reconstructions mistaken for fact | Strict labels (captured / restored / reconstructed) with sources cited. |
 | Malicious uploads | Data-only formats, sandboxed processing, size limits. |
 | Rising costs | No egress fees, static hosting, grants and donations. |
+| The project lives on a personal domain | If it outgrows the portfolio, add a dedicated domain and 301-redirect the old one, so shared links keep working (see [`hosting.md`](hosting.md)). Raw data in Zenodo and Internet Archive does not depend on the domain. |
 
 ---
 
@@ -429,7 +437,7 @@ Each has a recommended default. Change any of them.
 3. **Cutoff:** main surviving fabric begun on or before 1600 CE; later rebuilds listed but flagged. *(Recommended)*
 4. **Licences:** models **CC BY 4.0** (CC BY-SA where derived from SA sources); metadata **CC0** (needed to sync with Wikidata); code **MIT**. *(Recommended)*
 5. **Ruins:** shown as they are today, with reconstructions as a separate, clearly labelled layer. *(Recommended)*
-6. **Name and domain** for the public site.
+6. **Domain:** *decided*. The site is a subdomain of the portfolio, `temples.satyajitsahu.in`, with assets on `temples-assets.satyajitsahu.in`. The public **name** is still open.
 
 ---
 
@@ -440,6 +448,7 @@ Each has a recommended default. Change any of them.
 - [ ] Write the temple JSON Schema and 3 sample records (Konark, Brihadisvara, Kandariya Mahadeva)
 - [ ] Build the lighting spike: viewer, Astronomy Engine sun and moon, EV exposure, date and time slider, Eye and Camera night modes
 - [ ] Source one open-licensed temple model for testing
-- [ ] Set up Cloudflare hosting, an R2 bucket and preview deployments
+- [ ] Create the R2 bucket on `temples-assets.satyajitsahu.in` (can be done now; see [`hosting.md`](hosting.md))
+- [ ] Connect the Pages project and `temples.satyajitsahu.in` once the site scaffold exists
 - [ ] Choose and acquire the 3 reference phones
 - [ ] Draft the Wikidata query for the candidate catalogue
