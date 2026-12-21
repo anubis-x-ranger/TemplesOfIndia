@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "description": "Asset and data pipeline: validate temple records, build and optimise models, check budgets.",
-  "license": "MIT",
+  "license": "Apache-2.0",
   "type": "module",
   "scripts": {
     "generate": "node src/generate-test-temple.ts",

@@ -2,7 +2,7 @@
   "name": "temples-of-india",
   "private": true,
   "description": "Open 3D archive of Indian temples built before the 17th century, with real sun, moon and sky lighting.",
-  "license": "MIT",
+  "license": "Apache-2.0",
   "type": "module",
   "packageManager": "pnpm@10.28.0",
   "engines": {

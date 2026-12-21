@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "description": "JSON Schema, TypeScript types and loader for temple records in data/temples.",
-  "license": "MIT",
+  "license": "Apache-2.0",
   "type": "module",
   "exports": {
     ".": "./src/index.ts",

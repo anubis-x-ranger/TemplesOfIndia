@@ -435,7 +435,7 @@ Each has a recommended default. Change any of them.
 1. **Geography:** modern India first, with the data model ready to extend to the wider subcontinent later. *(Recommended)*
 2. **What counts as a temple:** Hindu, Jain and Buddhist shrines, including rock-cut cave temples. Stupas, mosques and forts are out of scope for now. *(Recommended)*
 3. **Cutoff:** main surviving fabric begun on or before 1600 CE; later rebuilds listed but flagged. *(Recommended)*
-4. **Licences:** models **CC BY 4.0** (CC BY-SA where derived from SA sources); metadata **CC0** (needed to sync with Wikidata); code **MIT**. *(Recommended)*
+4. **Licences:** models **CC BY 4.0** (CC BY-SA where derived from SA sources) and metadata **CC0** (needed to sync with Wikidata) *(Recommended)*; code **Apache-2.0** *(decided: like MIT, plus an explicit patent licence from contributors)*.
 5. **Ruins:** shown as they are today, with reconstructions as a separate, clearly labelled layer. *(Recommended)*
 6. **Domain:** *decided*. The site is a subdomain of the portfolio, `temples.satyajitsahu.in`, with assets on `temples-assets.satyajitsahu.in`. The public **name** is still open.
 

@@ -51,4 +51,6 @@ pnpm --filter @temples/pipeline catalogue   # refresh data/candidates from Wikid
 
 ## Licences
 
-Code is MIT. Temple metadata is CC0. Models will be CC BY 4.0 unless a source requires otherwise. *(These are the plan's recommended defaults, §13.)*
+Code is licensed under the [Apache License 2.0](LICENSE). Like MIT it lets anyone use, change and share the code, and it also gives every user a licence to any patents contributors hold on their contributions. Anyone who sues over such patents loses that licence.
+
+Temple metadata is CC0. Models will be CC BY 4.0 unless a source requires otherwise. *(The metadata and model licences are the plan's recommended defaults, §13.)*
