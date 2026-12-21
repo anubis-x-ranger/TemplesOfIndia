@@ -1,0 +1,30 @@
+# Candidate temples for the archive: Hindu, Jain and Buddhist temples and cave temples in India,
+# with their inception dates (and the precision of each), coordinates, heritage designations
+# and English Wikipedia article. Run by fetch-candidates.ts; also pastes into
+# https://query.wikidata.org as it is.
+#
+# Classes: Q842402 Hindu temple, Q2613100 Jain temple, Q5393308 Buddhist temple,
+#          Q41451865 cave temple. Country: Q668 India (modern borders, as the archive uses).
+#
+# The optimizer is switched off so the patterns run in the order written: temple classes,
+# then their instances, then the India filter. Left to itself it starts from "country: India"
+# (millions of items) and times out.
+SELECT ?item ?itemLabel ?class ?inception ?precision ?coord ?heritage ?heritageLabel ?article WHERE {
+  hint:Query hint:optimizer "None" .
+  VALUES ?class { wd:Q842402 wd:Q2613100 wd:Q5393308 wd:Q41451865 }
+  ?sub wdt:P279* ?class .
+  ?item wdt:P31 ?sub .
+  ?item wdt:P17 wd:Q668 .
+  OPTIONAL {
+    ?item p:P571/psv:P571 ?node .
+    ?node wikibase:timeValue ?inception ;
+          wikibase:timePrecision ?precision .
+  }
+  OPTIONAL { ?item wdt:P625 ?coord . }
+  OPTIONAL { ?item wdt:P1435 ?heritage . }
+  OPTIONAL {
+    ?article schema:about ?item ;
+             schema:isPartOf <https://en.wikipedia.org/> .
+  }
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "en,hi,ta,te,kn,ml,mr,bn,or,gu,pa". }
+}

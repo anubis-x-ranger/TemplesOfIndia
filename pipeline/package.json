@@ -1,0 +1,28 @@
+{
+  "name": "@temples/pipeline",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Asset and data pipeline: validate temple records, build and optimise models, check budgets.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "generate": "node src/generate-test-temple.ts",
+    "validate": "node src/validate-data.ts",
+    "budgets": "node src/check-budgets.ts",
+    "catalogue": "node catalogue/fetch-candidates.ts",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
+    "@temples/schema": "workspace:*",
+    "gltf-validator": "2.0.0-dev.3.10",
+    "meshoptimizer": "^1.3.0",
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "@types/three": "^0.187.0"
+  }
+}

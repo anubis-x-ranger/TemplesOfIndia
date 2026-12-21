@@ -1,0 +1,42 @@
+# Temple record. Schema: packages/schema/temple.schema.json. Metadata is CC0.
+id: konark-sun-temple
+wikidata: Q752091
+names:
+  en: Konark Sun Temple
+  hi: कोणार्क सूर्य मंदिर
+  or: କୋଣାର୍କ ସୂର୍ଯ୍ୟ ମନ୍ଦିର
+  ta: கொனார்க் சூரியன் கோயில்
+location:
+  lat: 19.887444
+  lon: 86.094596
+  place: Konark, Puri district
+  state: Odisha
+built:
+  from: 1238
+  to: 1264
+  label: c. 1250 (reign of Narasimhadeva I)
+  dynasty: Eastern Ganga
+  patron: Narasimhadeva I
+style: kalinga
+religion: hindu
+deity: Surya
+facing: east
+materials: [khondalite, laterite, chlorite]
+protection: [asi-national, unesco-whs]
+living_temple: false
+capture_restrictions: []
+models: []
+sources:
+  - title: Wikidata Q752091
+    url: https://www.wikidata.org/wiki/Q752091
+    accessed: 2026-12-21
+    supports: [names, location, protection]
+  - title: UNESCO World Heritage List, site 246 (Sun Temple, Konârak)
+    url: https://whc.unesco.org/en/list/246
+    supports: [protection]
+review:
+  status: draft
+  notes: >-
+    Dates, patron and materials are from general knowledge and need checking against
+    ASI and UNESCO sources. The sanctum tower has collapsed; the surviving structure
+    is mainly the jagamohana (assembly hall).

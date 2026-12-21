@@ -10,4 +10,45 @@ The full project plan is in [`docs/PLAN.md`](docs/PLAN.md): technology choices, 
 
 ## Status
 
-Planning (Phase 0). See the roadmap in the plan.
+**Phase 0 (foundations), in progress.** What works now:
+
+- **Lighting lab** (`/lab/`): a three.js viewer (WebGPU, falling back to WebGL 2) that lights a temple with the real sun, moon and sky for any date and time at the temple's location. It has presets for sunrise, noon, golden hour, sunset, blue hour, full-moon night and new-moon night, an **Eye** mode (night vision, Purkinje shift) and a **Camera** mode (long exposure). It also shows the moon phase and tithi.
+- **The model is a stand-in.** It is procedurally generated, not a real temple, and it is labelled as such everywhere. Real models come next.
+- **Catalogue:** a JSON Schema for temple records, and 3 draft records (Konark, Brihadisvara, Kandariya Mahadeva) with pages on the site. [`data/candidates`](data/candidates/README.md) lists 759 candidate temples from Wikidata for curators to check.
+- **CI** validates records, type-checks, runs the tests, builds the site, and enforces the performance budgets.
+
+See the roadmap in the plan for what comes next.
+
+## Run it locally
+
+You need Node 22.23 or later and pnpm 10 (`corepack enable` sets up pnpm).
+
+```sh
+pnpm install
+pnpm dev        # generates the test model, then serves the site at http://localhost:4321
+pnpm check      # validate records, type-check, unit tests
+pnpm build      # production build in apps/web/dist, then the performance budget check
+```
+
+Other tasks:
+
+```sh
+pnpm --filter @temples/pipeline catalogue   # refresh data/candidates from Wikidata
+```
+
+## What's where
+
+| Path | What it is |
+|---|---|
+| `apps/web` | The website (Astro, static): home, temple pages, lighting lab |
+| `packages/viewer` | `<temple-viewer>`, the 3D viewer as a web component, embeddable in any page |
+| `packages/sky` | Sun and moon positions, atmosphere, light levels, exposure and tithi. Pure TypeScript, with tests |
+| `packages/schema` | The JSON Schema for temple records, its types, and the record loader |
+| `data/temples` | One folder per temple, with `temple.yaml` (metadata is CC0) |
+| `data/candidates` | Candidate temples from Wikidata, waiting to be checked |
+| `pipeline` | Validation of records, model generation and optimisation, budget checks, the Wikidata import |
+| `docs` | The [plan](docs/PLAN.md) and the [hosting setup](docs/hosting.md) for `temples.satyajitsahu.in` |
+
+## Licences
+
+Code is MIT. Temple metadata is CC0. Models will be CC BY 4.0 unless a source requires otherwise. *(These are the plan's recommended defaults, §13.)*

@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import { STYLE_LABELS, hasPublishedModel, localNames, temples } from '../lib/temples.ts';
+
+const list = temples();
+---
+<Base title="Temples of India" current="/" description="An open 3D archive of Indian temples built before the 17th century, lit by the real sun, moon and sky for any date and time.">
+  <div class="wrap">
+    <h1>Temples of India</h1>
+    <p class="lede">
+      An open, free 3D archive of Indian temples built before the 17th century. Each temple will be lit by the real sun,
+      moon and sky for its own location, on any date and at any time: sunrise, noon, a full-moon night, a new-moon night.
+    </p>
+    <p class="banner">
+      <strong>Early preview.</strong> No temple has a 3D model yet. The lighting lab shows the sky and light engine on a
+      clearly labelled stand-in model while real temples are captured.
+    </p>
+    <div class="actions">
+      <a class="button" href="/lab/">Open the lighting lab</a>
+      <a class="button secondary" href="/about/">About the project</a>
+    </div>
+
+    <h2>Temples in the catalogue</h2>
+    <ul class="grid">
+      {list.map((t) => (
+        <li class="card">
+          <h3><a href={`/temples/${t.id}/`}>{t.names.en}</a></h3>
+          {localNames(t).slice(0, 1).map(([lang, name]) => <p class="meta" lang={lang}>{name}</p>)}
+          <p class="meta">{t.location.place ? `${t.location.place}, ` : ''}{t.location.state}</p>
+          <p class="meta">{t.built.label}{t.built.dynasty ? ` · ${t.built.dynasty}` : ''}</p>
+          <div class="pills">
+            {t.style && <span class="pill">{STYLE_LABELS[t.style]}</span>}
+            <span class="pill">{hasPublishedModel(t) ? '3D model' : 'No 3D model yet'}</span>
+            {t.review.status === 'draft' && <span class="pill warn">Facts not yet reviewed</span>}
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Base>

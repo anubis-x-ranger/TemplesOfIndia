@@ -1,0 +1,57 @@
+---
+import '../styles/site.css';
+import { REPO_URL } from '../lib/temples.ts';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Path of the current page, to mark it in the navigation. */
+  current?: '/' | '/lab/' | '/about/';
+  /** Full-bleed pages (the lab) skip the footer. */
+  bare?: boolean;
+}
+const { title, description, current, bare = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const fullTitle = title === 'Temples of India' ? title : `${title} · Temples of India`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#1b1712" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="/"><img src="/favicon.svg" alt="" width="26" height="26" />Temples of India</a>
+        <nav aria-label="Main">
+          <a href="/" aria-current={current === '/' ? 'page' : undefined}>Temples</a>
+          <a href="/lab/" aria-current={current === '/lab/' ? 'page' : undefined}>Lighting lab</a>
+          <a href="/about/" aria-current={current === '/about/' ? 'page' : undefined}>About</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    {!bare && (
+      <footer class="site-footer">
+        <div class="wrap">
+          An open project. Code MIT, temple data CC0, models CC BY 4.0 unless marked.
+          <a href={REPO_URL}>Source on GitHub</a>.
+        </div>
+      </footer>
+    )}
+  </body>
+</html>

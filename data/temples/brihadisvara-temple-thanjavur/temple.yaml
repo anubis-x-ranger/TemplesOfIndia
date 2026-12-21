@@ -1,0 +1,41 @@
+# Temple record. Schema: packages/schema/temple.schema.json. Metadata is CC0.
+id: brihadisvara-temple-thanjavur
+wikidata: Q916943
+names:
+  en: Brihadisvara Temple, Thanjavur
+  hi: बृहदेश्वर मन्दिर
+  or: ବୃହଦେଶ୍ଵର ମନ୍ଦିର
+  ta: இராசராசேச்சரம் கோவில்
+location:
+  lat: 10.78305556
+  lon: 79.1325
+  place: Thanjavur
+  state: Tamil Nadu
+built:
+  from: 1003
+  to: 1010
+  label: completed 1010
+  dynasty: Chola
+  patron: Rajaraja I
+style: dravida
+religion: hindu
+deity: Shiva
+facing: east
+materials: [granite]
+protection: [asi-national, unesco-whs]
+living_temple: true
+capture_restrictions: [no-photography-in-sanctum]
+models: []
+sources:
+  - title: Wikidata Q916943
+    url: https://www.wikidata.org/wiki/Q916943
+    accessed: 2026-12-21
+    supports: [names, location, built.to, protection]
+  - title: UNESCO World Heritage List, site 250 (Great Living Chola Temples)
+    url: https://whc.unesco.org/en/list/250
+    supports: [protection]
+review:
+  status: draft
+  notes: >-
+    Living temple. The capture restriction is the usual rule for the sanctum and must be
+    confirmed with the temple authorities before any capture.

@@ -65,11 +65,15 @@ DNS for `satyajitsahu.in` is already on Cloudflare, so everything lives in the s
 ## 2. Pages project for the website (once the site scaffold exists, Phase 0)
 
 1. **Workers & Pages → Create → Pages → Connect to Git.** Choose the `TemplesOfIndia` repository.
-2. **Build settings** (final values are set when the site is scaffolded):
-   - Framework preset: Astro
-   - Build command: `pnpm --filter web build`
+2. **Build settings:**
+   - Framework preset: None. The root `build` script does more than Astro's preset would.
+   - Root directory: *(leave empty, the repository root)*
+   - Build command: `pnpm build`. This generates the assets, builds the site and fails the deploy if a performance budget is exceeded.
    - Build output directory: `apps/web/dist`
    - Production branch: `main`
+   - Environment variables: `NODE_VERSION` = `22.23.5` and `PNPM_VERSION` = `10.28.0`, matching `.node-version` and `packageManager` in `package.json`.
+
+   Until the R2 bucket is in use, the stand-in test model is served from Pages itself (`/assets/`, under 1 MB).
 3. **Project → Custom domains → Set up a custom domain:** `temples.satyajitsahu.in`. Because the zone is in the same account, Cloudflare adds the CNAME record and certificate itself.
 4. Every branch and pull request then gets its own preview URL automatically.
 5. Security headers go in a `_headers` file in the site. The Content-Security-Policy must allow `https://temples-assets.satyajitsahu.in` for `connect-src` and `img-src`, plus `worker-src 'self' blob:` for the decoders.

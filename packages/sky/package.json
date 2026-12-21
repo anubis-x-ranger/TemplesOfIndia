@@ -1,0 +1,21 @@
+{
+  "name": "@temples/sky",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Sun, moon, sky and exposure model for a place and time. Pure TypeScript, no rendering.",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "astronomy-engine": "2.1.19"
+  },
+  "devDependencies": {
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,348 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://temples.satyajitsahu.in/schema/temple.schema.json",
+  "title": "Temple record",
+  "description": "One temple in the Temples of India catalogue. Stored as data/temples/<id>/temple.yaml. Metadata is CC0.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "names",
+    "location",
+    "built",
+    "religion",
+    "review"
+  ],
+  "properties": {
+    "id": {
+      "description": "URL slug; must equal the folder name.",
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "wikidata": {
+      "description": "Wikidata item ID, the canonical cross-reference.",
+      "type": "string",
+      "pattern": "^Q[0-9]+$"
+    },
+    "names": {
+      "description": "Names keyed by ISO 639 language code. English is required.",
+      "type": "object",
+      "required": [
+        "en"
+      ],
+      "properties": {
+        "en": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "propertyNames": {
+        "pattern": "^[a-z]{2,3}$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "location": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "lat",
+        "lon",
+        "state"
+      ],
+      "properties": {
+        "lat": {
+          "type": "number",
+          "minimum": 6,
+          "maximum": 37.5
+        },
+        "lon": {
+          "type": "number",
+          "minimum": 68,
+          "maximum": 97.5
+        },
+        "elevation_m": {
+          "type": "number"
+        },
+        "place": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        },
+        "utc_offset_minutes": {
+          "description": "Local civil time offset. Defaults to IST (330).",
+          "type": "integer",
+          "default": 330
+        }
+      }
+    },
+    "built": {
+      "description": "When the main surviving fabric was built, in years CE (negative for BCE). The catalogue's cutoff is a start on or before 1600 CE.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "from",
+        "label"
+      ],
+      "properties": {
+        "from": {
+          "type": "integer",
+          "maximum": 1600
+        },
+        "to": {
+          "type": "integer"
+        },
+        "label": {
+          "description": "Human-readable date, e.g. \"c. 1250\".",
+          "type": "string"
+        },
+        "dynasty": {
+          "type": "string"
+        },
+        "patron": {
+          "type": "string"
+        }
+      }
+    },
+    "style": {
+      "enum": [
+        "nagara",
+        "dravida",
+        "vesara",
+        "kalinga",
+        "maru-gurjara",
+        "hoysala",
+        "kerala",
+        "himalayan",
+        "bengal",
+        "kashmiri",
+        "rock-cut",
+        "other"
+      ]
+    },
+    "religion": {
+      "enum": [
+        "hindu",
+        "jain",
+        "buddhist"
+      ]
+    },
+    "deity": {
+      "type": "string"
+    },
+    "facing": {
+      "description": "Direction the main entrance faces.",
+      "enum": [
+        "north",
+        "northeast",
+        "east",
+        "southeast",
+        "south",
+        "southwest",
+        "west",
+        "northwest"
+      ]
+    },
+    "materials": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "protection": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "asi-national",
+          "state",
+          "unesco-whs",
+          "unesco-tentative"
+        ]
+      }
+    },
+    "living_temple": {
+      "description": "True if the temple is in active worship.",
+      "type": "boolean"
+    },
+    "capture_restrictions": {
+      "description": "Places or methods where capture is not allowed, e.g. no-photography-in-sanctum, no-drones.",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "models": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/model"
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/source"
+      }
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "description": "draft: facts not yet checked against cited sources. reviewed: checked.",
+          "enum": [
+            "draft",
+            "reviewed"
+          ]
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "if": {
+    "properties": {
+      "review": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "const": "reviewed"
+          }
+        }
+      }
+    }
+  },
+  "then": {
+    "required": [
+      "sources"
+    ],
+    "properties": {
+      "sources": {
+        "type": "array",
+        "minItems": 1
+      }
+    }
+  },
+  "$defs": {
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title"
+      ],
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "accessed": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "supports": {
+          "description": "Which fields this source backs, e.g. location, built.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "model": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "status",
+        "authenticity",
+        "licence"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        },
+        "status": {
+          "enum": [
+            "planned",
+            "captured",
+            "processing",
+            "published"
+          ]
+        },
+        "authenticity": {
+          "description": "captured: measured from the real building. restored: captured with gaps filled. reconstructed: conjectural.",
+          "enum": [
+            "captured",
+            "restored",
+            "reconstructed"
+          ]
+        },
+        "tier": {
+          "enum": [
+            "bronze",
+            "silver",
+            "gold"
+          ]
+        },
+        "accuracy_cm": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "licence": {
+          "enum": [
+            "CC0-1.0",
+            "CC-BY-4.0",
+            "CC-BY-SA-4.0"
+          ]
+        },
+        "captured_on": {
+          "type": "string",
+          "pattern": "^[0-9]{4}(-[0-9]{2}){0,2}$"
+        },
+        "permission": {
+          "description": "The permission the capture was made under.",
+          "type": "string"
+        },
+        "credits": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "role"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "role": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string",
+                "pattern": "^https://"
+              }
+            }
+          }
+        },
+        "manifest": {
+          "description": "Path or URL of the asset manifest.json.",
+          "type": "string"
+        }
+      }
+    }
+  }
+}

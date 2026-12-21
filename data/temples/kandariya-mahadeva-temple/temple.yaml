@@ -1,0 +1,38 @@
+# Temple record. Schema: packages/schema/temple.schema.json. Metadata is CC0.
+id: kandariya-mahadeva-temple
+wikidata: Q648390
+names:
+  en: Kandariya Mahadeva Temple
+  hi: कन्दारिया महादेव
+  ta: கந்தாரிய மகாதேவர் கோயில்
+location:
+  lat: 24.852972
+  lon: 79.91956
+  place: Khajuraho, Western Group
+  state: Madhya Pradesh
+built:
+  from: 1025
+  to: 1050
+  label: c. 1025–1050
+  dynasty: Chandela
+style: nagara
+religion: hindu
+deity: Shiva
+facing: east
+materials: [sandstone]
+protection: [asi-national, unesco-whs]
+living_temple: false
+capture_restrictions: []
+models: []
+sources:
+  - title: Wikidata Q648390
+    url: https://www.wikidata.org/wiki/Q648390
+    accessed: 2026-12-21
+    supports: [names, location, protection]
+  - title: UNESCO World Heritage List, site 240 (Khajuraho Group of Monuments)
+    url: https://whc.unesco.org/en/list/240
+    supports: [protection]
+review:
+  status: draft
+  notes: >-
+    Dates and worship status are from general knowledge and need checking against ASI sources.

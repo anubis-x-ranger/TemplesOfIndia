@@ -1,0 +1,23 @@
+{
+  "name": "@temples/web",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The public website: catalogue, temple pages and the lighting lab.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "typecheck": "astro check"
+  },
+  "dependencies": {
+    "@temples/schema": "workspace:*",
+    "@temples/viewer": "workspace:*",
+    "astro": "^7.5.2"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/node": "^22"
+  }
+}
