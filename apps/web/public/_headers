@@ -7,8 +7,9 @@
 # CSP: three.js's meshopt decoder is WebAssembly ('wasm-unsafe-eval'); the viewer's shadow DOM
 # and Astro's page styles are inline <style> ('unsafe-inline' for styles only); glTF textures
 # arrive as blob: URLs; models come from the R2 assets domain.
+# cloudflareinsights: Cloudflare Web Analytics (cookieless), which Cloudflare adds to the pages.
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://temples-assets.satyajitsahu.in; connect-src 'self' https://temples-assets.satyajitsahu.in; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://temples-assets.satyajitsahu.in; connect-src 'self' https://temples-assets.satyajitsahu.in; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
