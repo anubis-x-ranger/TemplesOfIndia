@@ -47,7 +47,7 @@ pnpm --filter @temples/pipeline catalogue   # refresh data/candidates from Wikid
 | `data/temples` | One folder per temple, with `temple.yaml` (metadata is CC0) |
 | `data/candidates` | Candidate temples from Wikidata, waiting to be checked |
 | `pipeline` | Validation of records, model generation and optimisation, budget checks, the Wikidata import |
-| `docs` | The [plan](docs/PLAN.md) and the [hosting setup](docs/hosting.md) for `temples.satyajitsahu.in` |
+| `docs` | The [plan](docs/PLAN.md), the [capture guide](docs/capture-guide.md), [model sources](docs/model-sources.md) and the [hosting setup](docs/hosting.md) |
 
 ## Licences
 
