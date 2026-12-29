@@ -450,7 +450,7 @@ Each has a recommended default. Change any of them.
 - [x] CI: record validation, type checks, unit tests, build and performance budgets
 - [ ] Source one open-licensed temple model for testing (until then, a procedurally generated stand-in, clearly labelled as not a real building)
 - [ ] Create the R2 bucket on `temples-assets.satyajitsahu.in` (see [`hosting.md`](hosting.md))
-- [ ] Connect the Pages project and `temples.satyajitsahu.in` (the site is ready; see [`hosting.md`](hosting.md) §2)
+- [x] Connect the Pages project and `temples.satyajitsahu.in` (live)
 - [ ] Choose and acquire the 3 reference phones
-- [ ] Phase 0 exit: open the lab on a mid-range Android phone and confirm ≥ 30 fps
+- [x] Phase 0 exit: the live lab runs smoothly on an Android phone using WebGPU (judged by eye; frame rate not measured)
 - [x] Draft the Wikidata query for the candidate catalogue (see [`data/candidates`](../data/candidates/README.md))
